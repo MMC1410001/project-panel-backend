@@ -1,0 +1,11 @@
+services:
+  backend:
+    build: .
+    container_name: acmevoice-project-panel-backend
+    ports:
+      - "8046:8046"
+    environment:
+      - MONGO_URI=${MONGO_URI}
+      - MONGO_DB=${MONGO_DB:-acmevoice_control}
+    restart: unless-stopped
+
